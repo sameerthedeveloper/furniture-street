@@ -6,6 +6,7 @@ import { shop } from "@/lib/shop";
 import { useLang } from "@/lib/i18n";
 
 const links = [
+  { id: "reviews", en: "Reviews", ta: "விமர்சனங்கள்" },
   { id: "collection", en: "Furniture", ta: "ஃபர்னிச்சர்" },
   { id: "guide", en: "Guide", ta: "வழிகாட்டி" },
   { id: "faq", en: "FAQ", ta: "கேள்விகள்" },

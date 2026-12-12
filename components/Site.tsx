@@ -8,40 +8,14 @@ import { Collection } from "@/components/Collection";
 import { ScrollStatement } from "@/components/ScrollStatement";
 import { Guide } from "@/components/Guide";
 import { Faq } from "@/components/Faq";
+import { Reviews } from "@/components/Reviews";
 import { OpenNow } from "@/components/OpenNow";
-import { NumberTicker } from "@/components/ui/NumberTicker";
 import { RevealText } from "@/components/ui/RevealText";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Site() {
   const { lang, t } = useLang();
   const ta = lang === "ta";
-
-  const stats = [
-    {
-      label: t("Google rating", "கூகுள் மதிப்பீடு"),
-      value: (
-        <>
-          <NumberTicker value={shop.rating.value} decimals={1} />
-          <span className="text-mute"> / 5</span>
-        </>
-      ),
-    },
-    {
-      label: t("Reviews on Google", "கூகுள் விமர்சனங்கள்"),
-      value: (
-        <>
-          <span className="text-[0.5em] text-mute">{t("nearly ", "சுமார் ")}</span>
-          <NumberTicker value={shop.rating.reviews} />
-        </>
-      ),
-    },
-    { label: t("Kinds of furniture", "ஃபர்னிச்சர் வகைகள்"), value: <NumberTicker value={categories.length} /> },
-    {
-      label: t("Open every day", "தினமும் திறந்திருக்கும்"),
-      value: <span className="text-[0.62em]">{t("10 AM – 8:30 PM", "காலை 10 – இரவு 8:30")}</span>,
-    },
-  ];
 
   return (
     <>
@@ -50,19 +24,7 @@ export function Site() {
       <main id="top" className="pb-24 md:pb-0">
         <Hero />
 
-        <section aria-label={t("At a glance", "சுருக்கமாக")} className="mx-auto max-w-[64rem] px-5 pt-20 sm:pt-28">
-          <dl className="grid grid-cols-2 gap-y-10 border-t border-line pt-10 md:grid-cols-4">
-            {stats.map((s) => (
-              <FadeIn key={s.label} className="flex flex-col-reverse px-1">
-                <dt className="mt-1 text-[0.9375rem] text-soft">{s.label}</dt>
-                <dd className="headline text-[clamp(2rem,4.4vw,3rem)]">{s.value}</dd>
-              </FadeIn>
-            ))}
-          </dl>
-          <a href={shop.mapsUrl} target="_blank" rel="noopener noreferrer" className="chev mt-8 text-[0.9375rem] text-soft hover:text-ink">
-            {t("Read the reviews on Google Maps", "கூகுள் மேப்ஸில் விமர்சனங்களைப் படிக்க")}
-          </a>
-        </section>
+        <Reviews />
 
         <Collection />
 
