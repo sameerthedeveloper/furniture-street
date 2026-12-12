@@ -171,7 +171,9 @@ export function Site() {
             <p>
               {shop.name} · {t("Manali, Chennai", "மணலி, சென்னை")}
             </p>
-            <p className="font-medium text-ink">{t("Developed by Cogniheim", "உருவாக்கம்: Cogniheim")}</p>
+            <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-mute">
+              Developed &amp; maintained by <span className="font-bold text-ink">Cogniheim</span>
+            </p>
             <a href={shop.phoneHref} className="hover:text-ink">
               {shop.phoneDisplay}
             </a>
