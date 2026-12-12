@@ -11,7 +11,7 @@ export function RevealText({ text, className = "", delay = 0 }: { text: string; 
         <motion.span
           key={`${w}-${i}`}
           className="inline-block whitespace-pre"
-          initial={{ opacity: 0, y: "0.35em", filter: "blur(10px)" }}
+          initial={{ opacity: 0, y: "0.35em", filter: "blur(8px)" }}
           whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 0.6, delay: delay + i * 0.07, ease: [0.22, 1, 0.36, 1] }}

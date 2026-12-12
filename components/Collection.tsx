@@ -1,0 +1,123 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { categories, shop, type Category } from "@/lib/shop";
+import { ProductDialog } from "@/components/ProductDialog";
+import { OpenNow } from "@/components/OpenNow";
+import { RevealText } from "@/components/ui/RevealText";
+
+type Tone = "light" | "dark";
+
+function Tile({
+  c,
+  tone = "light",
+  wide = false,
+  onOpen,
+}: {
+  c: Category;
+  tone?: Tone;
+  wide?: boolean;
+  onOpen: (c: Category) => void;
+}) {
+  const ref = useRef<HTMLLIElement>(null);
+  // Photo drifts a little slower than the page: quiet depth, nothing showy.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  const dark = tone === "dark";
+
+  return (
+    <motion.li
+      ref={ref}
+      initial={{ opacity: 0, y: 48 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10% 0px" }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      className={`group flex flex-col overflow-hidden rounded-[28px] ${dark ? "bg-night text-paper" : "bg-mist text-ink"} ${
+        wide ? "md:col-span-2" : ""
+      }`}
+    >
+      <div className="px-6 pt-12 text-center sm:px-10 sm:pt-14">
+        <h3 className={`headline ${wide ? "text-[clamp(2.2rem,5vw,3.5rem)]" : "text-[clamp(2rem,4vw,2.75rem)]"}`}>
+          {c.name}
+        </h3>
+        <p className={`mx-auto mt-3 max-w-[34ch] text-[1.1875rem] leading-snug ${dark ? "text-mute" : "text-soft"}`}>
+          {c.line}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <button
+            type="button"
+            onClick={() => onOpen(c)}
+            aria-haspopup="dialog"
+            className={`btn ${dark ? "btn-light" : "btn-dark"} !py-2 !text-[0.9375rem]`}
+          >
+            Take a closer look
+          </button>
+          <a href={shop.phoneHref} className={`chev ${dark ? "text-paper" : "text-ink"} !text-[0.9375rem]`}>
+            Ask about it
+          </a>
+        </div>
+      </div>
+      <motion.div
+        layoutId={`photo-${c.slug}`}
+        className={`relative mt-10 overflow-hidden ${wide ? "aspect-[16/10] md:aspect-[21/9]" : "aspect-[4/3]"} mx-3 mb-3 rounded-[20px]`}
+      >
+        <motion.div style={{ y }} className="absolute inset-[-8%_0]">
+          <Image
+            src={c.photo.src}
+            alt={c.photo.alt}
+            fill
+            sizes={wide ? "(min-width: 1024px) 62rem, 94vw" : "(min-width: 768px) 31rem, 94vw"}
+            className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+          />
+        </motion.div>
+      </motion.div>
+    </motion.li>
+  );
+}
+
+export function Collection() {
+  const [open, setOpen] = useState<Category | null>(null);
+  const [cots, sofas, sofaBeds, beros, dressing] = categories;
+
+  return (
+    <section id="collection" aria-labelledby="collection-title" className="mx-auto max-w-[64rem] px-3 pt-28 sm:px-5 sm:pt-40">
+      <div className="px-2 text-center">
+        <p className="eyebrow">The collection</p>
+        <h2 id="collection-title" className="headline mt-3 text-[clamp(2.6rem,6.5vw,4.75rem)]">
+          <RevealText text="Every room, one street." />
+        </h2>
+        <p className="mx-auto mt-5 max-w-[46ch] text-[1.1875rem] leading-snug text-soft">
+          Five kinds of furniture on the showroom floor. Come in to see sizes, finishes and prices.
+        </p>
+      </div>
+
+      <ul className="mt-16 grid gap-3 md:grid-cols-2 md:gap-4">
+        <Tile c={cots} wide onOpen={setOpen} />
+        <Tile c={sofas} onOpen={setOpen} />
+        <Tile c={sofaBeds} onOpen={setOpen} />
+        <Tile c={beros} tone="dark" wide onOpen={setOpen} />
+        <Tile c={dressing} onOpen={setOpen} />
+        <motion.li
+          initial={{ opacity: 0, y: 48 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-10% 0px" }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center justify-center gap-6 rounded-[28px] bg-night px-8 py-16 text-center text-paper"
+        >
+          <h3 className="headline text-[clamp(2rem,4vw,2.75rem)]">See it in person.</h3>
+          <p className="max-w-[28ch] text-[1.1875rem] leading-snug text-mute">
+            Sit on the sofas. Open the beros. Every piece is on the floor.
+          </p>
+          <OpenNow tone="dark" />
+          <a href={shop.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+            Get directions
+          </a>
+        </motion.li>
+      </ul>
+
+      <AnimatePresence>{open && <ProductDialog key={open.slug} c={open} onClose={() => setOpen(null)} />}</AnimatePresence>
+    </section>
+  );
+}

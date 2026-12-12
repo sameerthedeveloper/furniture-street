@@ -35,13 +35,13 @@ export function OpenNow({ tone = "light" }: { tone?: "light" | "dark" }) {
     return () => clearInterval(id);
   }, []);
 
-  const base = tone === "dark" ? "text-limewash" : "text-ink";
+  const base = tone === "dark" ? "text-paper" : "text-ink";
 
   return (
-    <p className={`inline-flex items-center gap-2 text-sm font-medium ${base}`} aria-live="polite">
+    <p className={`inline-flex items-center gap-2 text-[0.9375rem] ${base}`} aria-live="polite">
       <span
         className={`size-2.5 rounded-full ${
-          state === null ? "bg-current opacity-30" : state.open ? "pulse-dot bg-[#3fb950] text-[#3fb950]/60" : "bg-closed"
+          state === null ? "bg-current opacity-30" : state.open ? "pulse-dot bg-current text-current" : "border border-current opacity-60"
         }`}
         aria-hidden="true"
       />

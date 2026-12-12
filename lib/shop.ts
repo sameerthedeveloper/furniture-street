@@ -21,7 +21,6 @@ export type Category = {
   slug: "cots" | "sofas" | "sofa-beds" | "beros" | "dressing";
   name: string;
   line: string;
-  awning: [string, string];
   photo: Photo;
 };
 
@@ -68,35 +67,30 @@ export const categories: Category[] = [
     slug: "cots",
     name: "Beds & king-size cots",
     line: "Single, double and king-size cots, from simple frames to carved headboards.",
-    awning: ["var(--color-marigold)", "var(--color-board)"],
     photo: photos.bed,
   },
   {
     slug: "sofas",
     name: "Sofa sets",
     line: "Three-seaters, corner sets and matching chairs for the front room.",
-    awning: ["var(--color-teak)", "var(--color-limewash)"],
     photo: photos.sofa,
   },
   {
     slug: "sofa-beds",
     name: "Sofa beds",
     line: "A sofa by day that opens into a bed when relatives stay over.",
-    awning: ["var(--color-board)", "var(--color-marigold)"],
     photo: photos.sofaBed,
   },
   {
     slug: "beros",
     name: "Beros",
     line: "Wardrobes with lockers, shelves and full-length mirrors.",
-    awning: ["var(--color-marigold)", "var(--color-teak)"],
     photo: photos.bero,
   },
   {
     slug: "dressing",
     name: "Dressing tables",
     line: "Mirrors, drawers and a stool to match the rest of the bedroom.",
-    awning: ["var(--color-teak)", "var(--color-marigold)"],
     photo: photos.dressing,
   },
 ];

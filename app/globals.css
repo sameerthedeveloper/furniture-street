@@ -1,19 +1,21 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource/noto-sans-tamil/600.css";
 
+/* Monochrome palette: paper, mist, greys and near-black. Colour comes only from the photos. */
 @theme {
-  --color-board: #0e3b2e;
-  --color-board-deep: #092a20;
-  --color-marigold: #f4b400;
-  --color-teak: #9a5a2e;
-  --color-teak-light: #c88a55;
-  --color-ink: #2a1a10;
-  --color-limewash: #eef1ec;
-  --color-closed: #b3261e;
+  --color-paper: #fbfbfd;
+  --color-mist: #f5f5f7;
+  --color-line: #d2d2d7;
+  --color-mute: #86868b;
+  --color-soft: #6e6e73;
+  --color-ink: #1d1d1f;
+  --color-night: #000000;
 
-  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-tamil: "Noto Sans Tamil", "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", var(--font-sans);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -21,16 +23,21 @@
     scroll-behavior: smooth;
   }
   body {
-    background: var(--color-limewash);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-variation-settings: "opsz" 14;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   :focus-visible {
-    outline: 3px solid var(--color-marigold);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -39,110 +46,81 @@
   }
 }
 
-/* Painted-sign lettering: condensed, heavy, tight. */
-.sign-type {
-  font-weight: 800;
-  font-stretch: 75%;
-  font-variation-settings: "opsz" 96;
-  line-height: 0.82;
-  letter-spacing: -0.01em;
+/* Headline type: tight, confident, quiet. */
+.headline {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--color-mute);
 }
 
-.display {
-  font-weight: 700;
-  font-stretch: 85%;
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
+/* Pills. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.4rem;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  transition: background-color 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft), color 0.3s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-dark:hover {
+  background: #3a3a3c;
+}
+.btn-light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.btn-light:hover {
+  background: #e8e8ed;
 }
 
-/* Scalloped awning edge for the shopfronts. */
-.awning {
-  height: 3.5rem;
-  background: repeating-linear-gradient(90deg, var(--a1) 0 2.5rem, var(--a2) 2.5rem 5rem);
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
-    radial-gradient(circle 1.25rem at 50% 0, #000 98%, #0000) bottom / 2.5rem 1.25rem repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
-    radial-gradient(circle 1.25rem at 50% 0, #000 98%, #0000) bottom / 2.5rem 1.25rem repeat-x;
+/* Text link with a chevron that nudges on hover. */
+.chev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  font-size: 1.0625rem;
+}
+.chev:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chev::after {
+  content: "›";
+  font-size: 1.3em;
+  line-height: 1;
+  transition: transform 0.3s var(--ease-out-soft);
+}
+.chev:hover::after {
+  transform: translateX(3px);
 }
 
-.lane {
-  background: repeating-linear-gradient(90deg, var(--color-marigold) 0 3rem, transparent 3rem 6rem);
-}
-
-/* Awnings sway a touch, as if there's a breeze down the street. */
-.awning-sway {
-  transform-origin: top center;
-  animation: sway 6s ease-in-out infinite;
-}
-@keyframes sway {
-  0%, 100% { transform: rotateX(0deg) scaleY(1); }
-  50% { transform: rotateX(8deg) scaleY(0.94); }
-}
-
-/* Light sweep across a button (idea after 21st.dev shimmer buttons). */
-.shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: shine 3.6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes shine {
-  0%, 55% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-
-/* Pointer-following light for cards. */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
-}
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Endless ticker. */
-.marquee-row {
-  animation: marquee 32s linear infinite;
-}
-.marquee:hover .marquee-row {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to { transform: translateX(-100%); }
-}
-
-/* Live dot that breathes. */
+/* Live dot. */
 .pulse-dot {
-  animation: pulse-dot 2s ease-out infinite;
+  animation: pulse-dot 2.4s ease-out infinite;
 }
 @keyframes pulse-dot {
   0% { box-shadow: 0 0 0 0 currentColor; }
-  100% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 9px transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .awning-sway,
-  .shine::after,
-  .marquee-row,
   .pulse-dot {
     animation: none;
   }
