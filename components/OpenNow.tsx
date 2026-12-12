@@ -41,7 +41,7 @@ export function OpenNow({ tone = "light" }: { tone?: "light" | "dark" }) {
     <p className={`inline-flex items-center gap-2 text-sm font-medium ${base}`} aria-live="polite">
       <span
         className={`size-2.5 rounded-full ${
-          state === null ? "bg-current opacity-30" : state.open ? "bg-[#3fb950]" : "bg-closed"
+          state === null ? "bg-current opacity-30" : state.open ? "pulse-dot bg-[#3fb950] text-[#3fb950]/60" : "bg-closed"
         }`}
         aria-hidden="true"
       />

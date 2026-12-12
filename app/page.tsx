@@ -3,19 +3,30 @@ import { Signboard } from "@/components/Signboard";
 import { Street } from "@/components/Street";
 import { OpenNow } from "@/components/OpenNow";
 import { categories } from "@/lib/shop";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Services } from "@/components/Services";
+import { Marquee } from "@/components/ui/Marquee";
+import { NumberTicker } from "@/components/ui/NumberTicker";
+import { RevealText } from "@/components/ui/RevealText";
+import { GrainPaths } from "@/components/ui/GrainPaths";
 
-const services = [
-  { name: "Delivery", text: "Delivery to your home, with same-day delivery available." },
-  { name: "Assembly", text: "Cots, beros and sofa beds put together where they will stand." },
-  { name: "Pickup", text: "Collect from the showroom, or have it brought out to your vehicle." },
-  { name: "Payment", text: "Credit card, debit card or tap-to-pay on your phone." },
+const tickerItems = [
+  "Beds & cots",
+  "Sofa sets",
+  "Sofa beds",
+  "Beros",
+  "Dressing tables",
+  "Ghana teak",
+  "Same-day delivery",
+  "Assembly at home",
+  "Open every day",
 ];
 
 function CallButton({ className = "" }: { className?: string }) {
   return (
     <a
       href={shop.phoneHref}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-marigold px-5 py-3 font-semibold text-ink transition-colors hover:bg-[#ffc81f] ${className}`}
+      className={`shine inline-flex items-center justify-center gap-2 rounded-full bg-marigold px-5 py-3 font-semibold text-ink transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#ffc81f] active:translate-y-0 ${className}`}
     >
       <PhoneIcon />
       Call {shop.phoneDisplay}
@@ -50,30 +61,9 @@ function PhoneIcon() {
 export default function Home() {
   return (
     <>
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <a href="#top" className="display text-xl text-board">
-          Furniture Street
-        </a>
-        <nav aria-label="Main" className="flex items-center gap-1 sm:gap-5">
-          <a href="#street" className="hidden px-2 py-1 font-medium hover:text-teak sm:inline">
-            Furniture
-          </a>
-          <a href="#delivery" className="hidden px-2 py-1 font-medium hover:text-teak sm:inline">
-            Delivery
-          </a>
-          <a href="#visit" className="px-2 py-1 font-medium hover:text-teak">
-            Visit
-          </a>
-          <a
-            href={shop.phoneHref}
-            className="hidden rounded-full bg-board px-4 py-2 font-semibold text-limewash hover:bg-board-deep md:inline-flex"
-          >
-            Call the showroom
-          </a>
-        </nav>
-      </header>
+      <SiteHeader />
 
-      <main id="top" className="pb-24 md:pb-0">
+      <main id="top" className="pb-24 pt-20 md:pb-0">
         <section className="mx-auto max-w-6xl px-3 sm:px-8" aria-label="Furniture Street showroom">
           <Signboard />
           <div className="mt-8 grid gap-6 px-2 md:grid-cols-[1.3fr_1fr] md:items-end">
@@ -88,42 +78,70 @@ export default function Home() {
               <OpenNow />
             </div>
           </div>
-          <p className="mt-6 px-2 text-sm text-ink/75">
-            Rated {shop.rating.score} on Google from {shop.rating.count} reviews.{" "}
+          <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-teak/20 md:grid-cols-4">
+            <div className="bg-limewash p-5">
+              <dt className="text-sm text-ink/70">Google rating</dt>
+              <dd className="display mt-1 text-4xl text-board">
+                <NumberTicker value={shop.rating.value} decimals={1} />
+                <span className="text-marigold"> ★</span>
+              </dd>
+            </div>
+            <div className="bg-limewash p-5">
+              <dt className="text-sm text-ink/70">Reviews on Google</dt>
+              <dd className="display mt-1 text-4xl text-board">
+                <span className="text-xl text-ink/60">nearly </span>
+                <NumberTicker value={shop.rating.reviews} />
+              </dd>
+            </div>
+            <div className="bg-limewash p-5">
+              <dt className="text-sm text-ink/70">Kinds of furniture</dt>
+              <dd className="display mt-1 text-4xl text-board">
+                <NumberTicker value={categories.length} />
+              </dd>
+            </div>
+            <div className="bg-limewash p-5">
+              <dt className="text-sm text-ink/70">Open</dt>
+              <dd className="display mt-1 text-2xl leading-tight text-board">
+                10 AM to 8:30 PM
+                <span className="block text-base font-medium text-ink/70">every day</span>
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-3 px-2 text-sm text-ink/75">
             <a href={shop.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-teak">
-              Read them on Google Maps
+              Read the reviews on Google Maps
             </a>
           </p>
         </section>
+
+        <div className="mt-12 overflow-hidden py-4">
+          <div className="-mx-4 -rotate-1">
+            <Marquee items={tickerItems} />
+          </div>
+        </div>
 
         <Street />
 
         <section id="delivery" aria-labelledby="delivery-title" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
           <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
-            <div>
+            <div className="md:sticky md:top-28 md:self-start">
               <h2 id="delivery-title" className="display text-[clamp(2.4rem,6vw,4.5rem)] text-board">
-                From the floor to your home
+                <RevealText text="From the floor to your home" />
               </h2>
               <p className="mt-4 max-w-[40ch] text-lg leading-relaxed">
                 Pick what you like in the showroom. The rest is handled for you.
               </p>
             </div>
-            <dl className="divide-y-2 divide-teak/25 border-y-2 border-teak/25">
-              {services.map((s) => (
-                <div key={s.name} className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                  <dt className="display text-2xl text-teak">{s.name}</dt>
-                  <dd className="text-lg leading-relaxed">{s.text}</dd>
-                </div>
-              ))}
-            </dl>
+            <Services />
           </div>
         </section>
 
-        <section id="visit" aria-labelledby="visit-title" className="bg-board text-limewash">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.2fr] md:py-28">
+        <section id="visit" aria-labelledby="visit-title" className="relative overflow-hidden bg-board text-limewash">
+          <GrainPaths className="text-marigold/30" />
+          <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.2fr] md:py-28">
             <div>
               <h2 id="visit-title" className="display text-[clamp(2.4rem,6vw,4.5rem)] text-marigold">
-                Visit the showroom
+                <RevealText text="Visit the showroom" />
               </h2>
               <div className="mt-8 space-y-6 text-lg">
                 <div>
@@ -150,7 +168,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="overflow-hidden rounded-[10px] border-4 border-marigold bg-board-deep">
+            <div className="overflow-hidden rounded-[10px] border-4 border-marigold bg-board-deep shadow-[0_0_0_8px_rgba(244,180,0,0.12),0_30px_60px_-30px_rgba(0,0,0,0.6)]">
               <iframe
                 title="Map showing Furniture Street on Parthasarathy Street, Manali"
                 src={shop.mapEmbed}

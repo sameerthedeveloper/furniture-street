@@ -72,3 +72,78 @@
 .lane {
   background: repeating-linear-gradient(90deg, var(--color-marigold) 0 3rem, transparent 3rem 6rem);
 }
+
+/* Awnings sway a touch, as if there's a breeze down the street. */
+.awning-sway {
+  transform-origin: top center;
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotateX(0deg) scaleY(1); }
+  50% { transform: rotateX(8deg) scaleY(0.94); }
+}
+
+/* Light sweep across a button (idea after 21st.dev shimmer buttons). */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Pointer-following light for cards. */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 60%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Endless ticker. */
+.marquee-row {
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover .marquee-row {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-100%); }
+}
+
+/* Live dot that breathes. */
+.pulse-dot {
+  animation: pulse-dot 2s ease-out infinite;
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awning-sway,
+  .shine::after,
+  .marquee-row,
+  .pulse-dot {
+    animation: none;
+  }
+}

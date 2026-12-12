@@ -7,7 +7,7 @@ export const shop = {
   phoneHref: "tel:+914425942591",
   addressLines: ["141, Parthasarathy Street", "Chinnasekkadu, Manali", "Chennai 600068"],
   hours: { open: { h: 10, m: 0 }, close: { h: 20, m: 30 }, label: "10 AM to 8:30 PM, every day" },
-  rating: { score: "4.6", count: "nearly 14,000" },
+  rating: { score: "4.6", count: "nearly 14,000", value: 4.6, reviews: 14000 },
   lat: 13.1554899,
   lng: 80.2570009,
   mapsUrl:
