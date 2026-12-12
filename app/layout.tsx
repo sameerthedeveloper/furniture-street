@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { MotionProvider } from "@/components/ui/MotionProvider";
+import { LangProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Furniture Street, Manali | Concept website",
@@ -18,7 +19,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <body>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <LangProvider>{children}</LangProvider>
+        </MotionProvider>
       </body>
     </html>
   );

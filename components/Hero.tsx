@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { photos, shop } from "@/lib/shop";
 import { OpenNow } from "@/components/OpenNow";
+import { useLang } from "@/lib/i18n";
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
@@ -13,6 +14,7 @@ const rise = (delay: number) => ({
 });
 
 export function Hero() {
+  const { t } = useLang();
   const frame = useRef<HTMLDivElement>(null);
   // The photo opens out to full width as it reaches the top, the way a product shot settles in.
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "start 0.15"] });
@@ -21,26 +23,29 @@ export function Hero() {
   const imgY = useTransform(scrollYProgress, [0, 1], ["-6%", "0%"]);
 
   return (
-    <section aria-labelledby="hero-title" className="overflow-hidden pt-28 sm:pt-36">
+    <section aria-labelledby="hero-title" className="overflow-hidden pt-32 sm:pt-40">
       <div className="mx-auto max-w-[64rem] px-5 text-center">
         <motion.p className="eyebrow" {...rise(0.05)}>
-          Manali, Chennai
+          {t("Manali, Chennai", "மணலி, சென்னை")}
         </motion.p>
         <motion.h1 id="hero-title" className="headline mt-4 text-[clamp(3.2rem,10vw,7.5rem)]" {...rise(0.15)}>
-          Furniture Street.
+          {t("Furniture Street.", "ஃபர்னிச்சர் ஸ்ட்ரீட்.")}
         </motion.h1>
         <motion.p
           className="mx-auto mt-5 max-w-[30ch] text-[clamp(1.3rem,2.6vw,1.75rem)] leading-snug text-soft"
           {...rise(0.3)}
         >
-          Beds, sofas, beros and dressing tables, in Ghana teak and coloured wood.
+          {t(
+            "Beds, sofas, beros and dressing tables, in Ghana teak and coloured wood.",
+            "கானா தேக்கு மற்றும் வண்ண மரத்தில் கட்டில்கள், சோஃபாக்கள், பீரோக்கள், டிரெஸ்ஸிங் டேபிள்கள்.",
+          )}
         </motion.p>
         <motion.div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4" {...rise(0.45)}>
           <a href={shop.phoneHref} className="btn btn-dark">
-            Call the showroom
+            {t("Call the showroom", "ஷோரூமை அழைக்க")}
           </a>
           <a href={shop.directionsUrl} target="_blank" rel="noopener noreferrer" className="chev text-ink">
-            Get directions
+            {t("Get directions", "வழி காட்டு")}
           </a>
         </motion.div>
         <motion.div className="mt-6 flex justify-center" {...rise(0.55)}>
