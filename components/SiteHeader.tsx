@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { shop } from "@/lib/shop";
-import { useLang, type Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/i18n";
 
 const links = [
   { id: "collection", en: "Furniture", ta: "ஃபர்னிச்சர்" },
@@ -11,39 +11,6 @@ const links = [
   { id: "faq", en: "FAQ", ta: "கேள்விகள்" },
   { id: "visit", en: "Visit", ta: "முகவரி" },
 ];
-
-function LangSwitch() {
-  const { lang, setLang } = useLang();
-  const opts: { v: Lang; label: string }[] = [
-    { v: "en", label: "EN" },
-    { v: "ta", label: "தமிழ்" },
-  ];
-  return (
-    <div role="group" aria-label="Language / மொழி" className="relative flex rounded-full bg-white/10 p-0.5">
-      {opts.map((o) => (
-        <button
-          key={o.v}
-          type="button"
-          lang={o.v === "ta" ? "ta" : "en"}
-          aria-pressed={lang === o.v}
-          onClick={() => setLang(o.v)}
-          className={`relative z-10 rounded-full px-2.5 py-1 text-[0.75rem] font-medium transition-colors duration-300 ${
-            lang === o.v ? "text-ink" : "text-paper/70 hover:text-paper"
-          }`}
-        >
-          {lang === o.v && (
-            <motion.span
-              layoutId="lang-pill"
-              className="absolute inset-0 -z-10 rounded-full bg-paper"
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
-            />
-          )}
-          {o.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 // A dark floating island. It settles into a tighter shape once you scroll,
 // and a hairline inside it fills as you read down the page.
@@ -87,7 +54,7 @@ export function SiteHeader() {
           <a href="#top" className="shrink-0 text-[0.9375rem] font-semibold tracking-tight">
             Furniture Street
           </a>
-          <nav aria-label={t("Main", "முதன்மை")} className="hidden items-center md:flex">
+          <nav aria-label="Main" className="hidden items-center md:flex">
             {links.map((l) => (
               <a
                 key={l.id}
@@ -109,7 +76,6 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <LangSwitch />
             <a
               href={shop.phoneHref}
               className="rounded-full bg-paper px-3.5 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:bg-[#e8e8ed]"

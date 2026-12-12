@@ -177,7 +177,7 @@ export function Site() {
           </p>
           <div className="mt-5 flex flex-col gap-2 border-t border-line pt-5 sm:flex-row sm:justify-between">
             <p>
-              {shop.name} · <span lang="ta">{shop.tamilName}</span> · {t("Manali, Chennai", "மணலி, சென்னை")}
+              {shop.name} · {t("Manali, Chennai", "மணலி, சென்னை")}
             </p>
             <a href={shop.phoneHref} className="hover:text-ink">
               {shop.phoneDisplay}
