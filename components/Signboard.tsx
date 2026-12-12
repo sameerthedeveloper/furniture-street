@@ -2,7 +2,8 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { shop } from "@/lib/shop";
-import { Cot } from "./Illustrations";
+import Image from "next/image";
+import { photos } from "@/lib/shop";
 
 const bolts = ["left-3 top-3", "right-3 top-3", "left-3 bottom-3", "right-3 bottom-3"];
 
@@ -44,7 +45,16 @@ export function Signboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Cot className="w-full max-w-[26rem] md:ml-auto" />
+          <div className="relative aspect-[4/3] w-full max-w-[30rem] overflow-hidden rounded-md border-4 border-marigold md:ml-auto">
+            <Image
+              src={photos.bed.src}
+              alt={photos.bed.alt}
+              fill
+              priority
+              sizes="(min-width: 768px) 30rem, 92vw"
+              className="object-cover"
+            />
+          </div>
         </motion.div>
       </div>
       <motion.div

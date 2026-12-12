@@ -12,6 +12,6 @@ npm run dev
 ```
 
 Before launch:
-- Replace the category drawings in `components/Illustrations.tsx` with real showroom photos.
+- Replace the Unsplash stock photos (`lib/shop.ts`, `photos`) with the shop's own product photos.
 - Confirm phone, hours and services in `lib/shop.ts` with the owner.
 - Remove the noindex settings (`app/layout.tsx`, `next.config.ts`, `app/robots.ts`) and the concept note in the footer.

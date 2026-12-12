@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { categories, type Category } from "@/lib/shop";
-import { illustrationFor } from "./Illustrations";
+import Image from "next/image";
 
 function Shopfront({ c }: { c: Category }) {
-  const Art = illustrationFor[c.slug];
   return (
-    <li className="w-[min(82vw,22rem)] shrink-0 snap-start md:w-[24rem]">
+    <li className="w-[min(82vw,22rem)] shrink-0 snap-start md:w-[21rem]">
       <div
         className="awning"
         style={{ "--a1": c.awning[0], "--a2": c.awning[1] } as React.CSSProperties}
@@ -16,8 +15,14 @@ function Shopfront({ c }: { c: Category }) {
       />
       <div className="mx-2 rounded-b-md border-x-[6px] border-b-[6px] border-teak bg-white/70">
         <h3 className="display bg-ink px-4 py-3 text-[1.6rem] text-marigold">{c.name}</h3>
-        <div className="flex aspect-[4/3] items-end justify-center bg-gradient-to-b from-[#dfe8e3] to-[#c9d6cf] px-6 pt-6">
-          <Art className="h-auto w-full" />
+        <div className="relative aspect-square overflow-hidden bg-[#c9d6cf]">
+          <Image
+            src={c.photo.src}
+            alt={c.photo.alt}
+            fill
+            sizes="(min-width: 768px) 21rem, 82vw"
+            className="object-cover"
+          />
         </div>
       </div>
       <p className="mx-2 mt-4 max-w-[34ch] text-[1.05rem] leading-snug">{c.line}</p>

@@ -2,6 +2,7 @@ import { shop } from "@/lib/shop";
 import { Signboard } from "@/components/Signboard";
 import { Street } from "@/components/Street";
 import { OpenNow } from "@/components/OpenNow";
+import { categories } from "@/lib/shop";
 
 const services = [
   { name: "Delivery", text: "Delivery to your home, with same-day delivery available." },
@@ -169,8 +170,20 @@ export default function Home() {
             <a href="https://mohamedsameer.tech" className="underline underline-offset-2 hover:text-marigold">
               Sameer
             </a>{" "}
-            for Furniture Street. It is not the shop&apos;s official website. Details are from the shop&apos;s public Google listing,
-            and the drawings stand in for showroom photos.
+            for Furniture Street. It is not the shop&apos;s official website. Details are from the shop&apos;s public Google listing.
+            The furniture photos are free stock images from Unsplash, not the shop&apos;s own products, and stand in until real
+            showroom photos are added.
+            <span className="mt-2 block text-limewash/60">
+              Photos:{" "}
+              {categories.map((c, i) => (
+                <span key={c.slug}>
+                  <a href={c.photo.page} className="underline underline-offset-2 hover:text-marigold">
+                    {c.photo.credit}
+                  </a>
+                  {i < categories.length - 1 ? ", " : "."}
+                </span>
+              ))}
+            </span>
           </p>
           <p>
             {shop.name}, Manali, Chennai

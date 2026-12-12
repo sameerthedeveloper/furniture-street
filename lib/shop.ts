@@ -22,7 +22,46 @@ export type Category = {
   name: string;
   line: string;
   awning: [string, string];
+  photo: Photo;
 };
+
+// Free stock photos (Unsplash License) standing in until the shop supplies its own.
+export type Photo = { src: string; alt: string; credit: string; page: string };
+
+const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=75&w=1600`;
+
+export const photos = {
+  bed: {
+    src: u("photo-1688384452844-8364c3e2fc28"),
+    alt: "Double bed with a solid wood frame and headboard, made up with pillows and a quilt",
+    credit: "Slaapwijsheid.nl",
+    page: "https://unsplash.com/photos/GJW6b9vim1s",
+  },
+  sofa: {
+    src: u("photo-1550581190-9c1c48d21d6c"),
+    alt: "Dark grey L-shaped sofa set with cushions and a matching ottoman",
+    credit: "Sven Brandsma",
+    page: "https://unsplash.com/photos/GZ5cKOgeIB0",
+  },
+  sofaBed: {
+    src: u("photo-1787784543471-7a0ee77be322"),
+    alt: "Metal-frame sofa bed with a long back cushion, beside a grey sofa and a round wooden table",
+    credit: "Shiv Eshwath Aadhi",
+    page: "https://unsplash.com/photos/1r0vpyFaQvs",
+  },
+  bero: {
+    src: u("photo-1558997519-83ea9252edf8"),
+    alt: "Tall two-door wooden wardrobe with two drawers below",
+    credit: "Rumman Amin",
+    page: "https://unsplash.com/photos/3fFBoEHee28",
+  },
+  dressing: {
+    src: u("photo-1520783077-5c05dd1fdc99"),
+    alt: "Wooden dressing table with a drawer and a framed mirror",
+    credit: "Alex Lopez",
+    page: "https://unsplash.com/photos/JR1ChBgzJvQ",
+  },
+} satisfies Record<string, Photo>;
 
 export const categories: Category[] = [
   {
@@ -30,29 +69,34 @@ export const categories: Category[] = [
     name: "Beds & king-size cots",
     line: "Single, double and king-size cots, from simple frames to carved headboards.",
     awning: ["var(--color-marigold)", "var(--color-board)"],
+    photo: photos.bed,
   },
   {
     slug: "sofas",
     name: "Sofa sets",
     line: "Three-seaters, corner sets and matching chairs for the front room.",
     awning: ["var(--color-teak)", "var(--color-limewash)"],
+    photo: photos.sofa,
   },
   {
     slug: "sofa-beds",
     name: "Sofa beds",
     line: "A sofa by day that opens into a bed when relatives stay over.",
     awning: ["var(--color-board)", "var(--color-marigold)"],
+    photo: photos.sofaBed,
   },
   {
     slug: "beros",
     name: "Beros",
     line: "Wardrobes with lockers, shelves and full-length mirrors.",
     awning: ["var(--color-marigold)", "var(--color-teak)"],
+    photo: photos.bero,
   },
   {
     slug: "dressing",
     name: "Dressing tables",
     line: "Mirrors, drawers and a stool to match the rest of the bedroom.",
     awning: ["var(--color-teak)", "var(--color-marigold)"],
+    photo: photos.dressing,
   },
 ];
