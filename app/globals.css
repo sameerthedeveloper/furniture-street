@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource/noto-sans-tamil/600.css";
+
+@theme {
+  --color-board: #0e3b2e;
+  --color-board-deep: #092a20;
+  --color-marigold: #f4b400;
+  --color-teak: #9a5a2e;
+  --color-teak-light: #c88a55;
+  --color-ink: #2a1a10;
+  --color-limewash: #eef1ec;
+  --color-closed: #b3261e;
+
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Bricolage Grotesque Variable", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-limewash);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variation-settings: "opsz" 14;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Painted-sign lettering: condensed, heavy, tight. */
+.sign-type {
+  font-weight: 800;
+  font-stretch: 75%;
+  font-variation-settings: "opsz" 96;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-weight: 700;
+  font-stretch: 85%;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+
+/* Scalloped awning edge for the shopfronts. */
+.awning {
+  height: 3.5rem;
+  background: repeating-linear-gradient(90deg, var(--a1) 0 2.5rem, var(--a2) 2.5rem 5rem);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
+    radial-gradient(circle 1.25rem at 50% 0, #000 98%, #0000) bottom / 2.5rem 1.25rem repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 1.25rem) no-repeat,
+    radial-gradient(circle 1.25rem at 50% 0, #000 98%, #0000) bottom / 2.5rem 1.25rem repeat-x;
+}
+
+.lane {
+  background: repeating-linear-gradient(90deg, var(--color-marigold) 0 3rem, transparent 3rem 6rem);
+}

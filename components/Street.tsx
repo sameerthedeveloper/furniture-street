@@ -1,0 +1,118 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { categories, type Category } from "@/lib/shop";
+import { illustrationFor } from "./Illustrations";
+
+function Shopfront({ c }: { c: Category }) {
+  const Art = illustrationFor[c.slug];
+  return (
+    <li className="w-[min(82vw,22rem)] shrink-0 snap-start md:w-[24rem]">
+      <div
+        className="awning"
+        style={{ "--a1": c.awning[0], "--a2": c.awning[1] } as React.CSSProperties}
+        aria-hidden="true"
+      />
+      <div className="mx-2 rounded-b-md border-x-[6px] border-b-[6px] border-teak bg-white/70">
+        <h3 className="display bg-ink px-4 py-3 text-[1.6rem] text-marigold">{c.name}</h3>
+        <div className="flex aspect-[4/3] items-end justify-center bg-gradient-to-b from-[#dfe8e3] to-[#c9d6cf] px-6 pt-6">
+          <Art className="h-auto w-full" />
+        </div>
+      </div>
+      <p className="mx-2 mt-4 max-w-[34ch] text-[1.05rem] leading-snug">{c.line}</p>
+    </li>
+  );
+}
+
+function useWideScreen() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return wide;
+}
+
+export function Street() {
+  const reduce = useReducedMotion();
+  const wide = useWideScreen();
+  const pinned = wide && !reduce;
+
+  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLUListElement>(null);
+  const [distance, setDistance] = useState(0);
+  const dist = useMotionValue(0);
+
+  useEffect(() => {
+    if (!pinned) return;
+    const measure = () => {
+      if (!track.current) return;
+      const d = Math.max(0, track.current.scrollWidth - window.innerWidth + 48);
+      dist.set(d);
+      setDistance(d);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [pinned, dist]);
+
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
+  const x = useTransform(() => -scrollYProgress.get() * dist.get());
+  const laneX = useTransform(() => -scrollYProgress.get() * dist.get() * 0.6);
+
+  const heading = (
+    <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-5 sm:px-8">
+      <div>
+        <h2 id="street-title" className="display text-[clamp(2.4rem,6vw,4.5rem)] text-board">
+          Walk down the street
+        </h2>
+        <p className="mt-3 max-w-[52ch] text-lg leading-relaxed">
+          Five kinds of furniture fill the showroom, in Ghana teak and coloured wood finishes. Come in to see sizes, finishes and
+          prices on the floor.
+        </p>
+      </div>
+      {!pinned && <p className="text-sm text-teak md:hidden">Swipe to see all five</p>}
+    </div>
+  );
+
+  if (!pinned) {
+    return (
+      <section id="street" aria-labelledby="street-title" className="py-20">
+        {heading}
+        <ul className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 sm:px-8">
+          {categories.map((c) => (
+            <Shopfront key={c.slug} c={c} />
+          ))}
+        </ul>
+        <div className="mx-5 h-2 rounded-full bg-ink/90 sm:mx-8" aria-hidden="true" />
+      </section>
+    );
+  }
+
+  return (
+    <section
+      ref={section}
+      id="street"
+      aria-labelledby="street-title"
+      style={{ height: `calc(100vh + ${distance}px)` }}
+      className="relative"
+    >
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-10">
+        {heading}
+        <motion.ul ref={track} style={{ x }} className="mt-10 flex gap-10 pl-[max(2rem,calc((100vw-72rem)/2+2rem))] pr-12">
+          {categories.map((c) => (
+            <Shopfront key={c.slug} c={c} />
+          ))}
+        </motion.ul>
+        {/* the road: lane markings drift past as you walk */}
+        <div className="relative mt-8 h-6 bg-ink" aria-hidden="true">
+          <motion.div style={{ x: laneX }} className="lane absolute inset-y-[10px] left-0 w-[400vw]" />
+        </div>
+      </div>
+    </section>
+  );
+}

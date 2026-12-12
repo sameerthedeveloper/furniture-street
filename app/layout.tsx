@@ -1,0 +1,22 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Furniture Street, Manali | Concept website",
+  description:
+    "Concept website for Furniture Street, a furniture showroom in Manali, Chennai: beds, sofa sets, sofa beds, beros and dressing tables.",
+  // Concept build: not the shop's official site, so keep it out of search.
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0e3b2e",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN">
+      <body>{children}</body>
+    </html>
+  );
+}
