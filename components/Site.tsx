@@ -145,21 +145,13 @@ export function Site() {
         <div className="mx-auto max-w-[64rem] px-5 py-8">
           {ta ? (
             <p className="max-w-[80ch]">
-              <span className="font-semibold text-ink">மாதிரி வடிவமைப்பு.</span> இது ஃபர்னிச்சர் ஸ்ட்ரீட்டுக்காக{" "}
-              <a href="https://mohamedsameer.tech" className="underline underline-offset-2 hover:text-ink">
-                சமீர்
-              </a>{" "}
-              உருவாக்கிய இணையதள மாதிரி. இது கடையின் அதிகாரப்பூர்வ இணையதளம் அல்ல. விவரங்கள் கடையின் பொது கூகுள் பட்டியலிலிருந்து
+              <span className="font-semibold text-ink">மாதிரி வடிவமைப்பு.</span> இது ஃபர்னிச்சர் ஸ்ட்ரீட்டுக்கான இணையதள மாதிரி. இது கடையின் அதிகாரப்பூர்வ இணையதளம் அல்ல. விவரங்கள் கடையின் பொது கூகுள் பட்டியலிலிருந்து
               எடுக்கப்பட்டவை. ஃபர்னிச்சர் படங்கள் Unsplash-இன் இலவச மாதிரிப் படங்கள்; கடையின் சொந்தப் பொருட்கள் அல்ல. ஷோரூமின்
               உண்மையான படங்கள் கிடைக்கும் வரை இவை பயன்படுத்தப்படுகின்றன.
             </p>
           ) : (
             <p className="max-w-[80ch]">
-              <span className="font-semibold text-ink">Concept design.</span> This is a website concept made by{" "}
-              <a href="https://mohamedsameer.tech" className="underline underline-offset-2 hover:text-ink">
-                Sameer
-              </a>{" "}
-              for Furniture Street. It is not the shop&apos;s official website. Details are from the shop&apos;s public Google listing.
+              <span className="font-semibold text-ink">Concept design.</span> This is a website concept for Furniture Street. It is not the shop&apos;s official website. Details are from the shop&apos;s public Google listing.
               The furniture photos are free stock images from Unsplash, not the shop&apos;s own products, and stand in until real
               showroom photos are added.
             </p>
@@ -179,6 +171,7 @@ export function Site() {
             <p>
               {shop.name} · {t("Manali, Chennai", "மணலி, சென்னை")}
             </p>
+            <p className="font-medium text-ink">{t("Developed by Cogniheim", "உருவாக்கம்: Cogniheim")}</p>
             <a href={shop.phoneHref} className="hover:text-ink">
               {shop.phoneDisplay}
             </a>

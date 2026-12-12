@@ -52,8 +52,8 @@ const faqs: { q: [string, string]; a: [string, string] }[] = [
   {
     q: ["Is this the shop's official website?", "இது கடையின் அதிகாரப்பூர்வ இணையதளமா?"],
     a: [
-      "No. It's a concept design by Sameer. The details come from the shop's public Google listing.",
-      "இல்லை. இது சமீர் உருவாக்கிய மாதிரி வடிவமைப்பு. விவரங்கள் கடையின் பொது கூகுள் பட்டியலிலிருந்து எடுக்கப்பட்டவை.",
+      "No. It's a concept design by Cogniheim. The details come from the shop's public Google listing.",
+      "இல்லை. இது Cogniheim உருவாக்கிய மாதிரி வடிவமைப்பு. விவரங்கள் கடையின் பொது கூகுள் பட்டியலிலிருந்து எடுக்கப்பட்டவை.",
     ],
   },
 ];
