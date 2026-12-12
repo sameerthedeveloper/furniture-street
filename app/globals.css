@@ -123,3 +123,12 @@
     animation: none;
   }
 }
+
+/* scroll without a visible bar (product popup) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

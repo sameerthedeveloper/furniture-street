@@ -20,9 +20,11 @@ export function ProductDialog({ c, onClose }: { c: Category; onClose: () => void
     window.addEventListener("keydown", key);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", key);
       document.body.style.overflow = overflow;
+      document.documentElement.style.overflow = "";
       prev?.focus();
     };
   }, [onClose]);
@@ -45,7 +47,7 @@ export function ProductDialog({ c, onClose }: { c: Category; onClose: () => void
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 24, scale: 0.98 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-auto rounded-[28px] bg-paper shadow-[0_40px_120px_-40px_rgba(0,0,0,0.5)]"
+        className="no-scrollbar relative max-h-[92vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-[28px] bg-paper shadow-[0_40px_120px_-40px_rgba(0,0,0,0.5)]"
       >
         <motion.div layoutId={`photo-${c.slug}`} className="relative m-3 aspect-[16/10] overflow-hidden rounded-[20px] bg-mist">
           <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(min-width: 900px) 54rem, 94vw" className="object-cover" />
