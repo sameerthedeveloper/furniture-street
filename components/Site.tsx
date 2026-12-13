@@ -140,7 +140,14 @@ export function Site() {
               {shop.name} · {t("Manali, Chennai", "மணலி, சென்னை")}
             </p>
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-mute">
-              Developed &amp; maintained by <span className="font-bold text-ink">Cogniheim</span>
+              Developed &amp; maintained by <a
+                href="https://cogniheim.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+              >
+                Cogniheim
+              </a>
             </p>
             <a href={shop.phoneHref} className="hover:text-ink">
               {shop.phoneDisplay}
