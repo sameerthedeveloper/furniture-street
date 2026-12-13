@@ -3,13 +3,15 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { commonAsks, shop, type Category } from "@/lib/shop";
+import { useContent } from "@/lib/content";
+import type { Category } from "@/lib/cms/types";
 import { useLang } from "@/lib/i18n";
 
 // Closer look: the tile's photo opens out into a sheet.
 export function ProductDialog({ c, onClose }: { c: Category; onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null);
   const { lang, t } = useLang();
+  const { shop, commonAsks } = useContent();
   const ta = lang === "ta";
   const asks = [ta ? c.ta.ask : c.ask, ...commonAsks.map((a) => (ta ? a.ta : a.en))];
 
@@ -88,12 +90,14 @@ export function ProductDialog({ c, onClose }: { c: Category; onClose: () => void
               {t("Get directions", "வழி காட்டு")}
             </a>
           </div>
-          <p className="mt-8 text-xs text-mute">
-            {t(
-              `Stock photo by ${c.photo.credit} on Unsplash, not the shop's own product.`,
-              `Unsplash-இல் ${c.photo.credit} எடுத்த மாதிரிப் படம். கடையின் சொந்தப் பொருள் அல்ல.`,
-            )}
-          </p>
+          {c.photo.credit && (
+            <p className="mt-8 text-xs text-mute">
+              {t(
+                `Stock photo by ${c.photo.credit}, not the shop's own product.`,
+                `${c.photo.credit} எடுத்த மாதிரிப் படம். கடையின் சொந்தப் பொருள் அல்ல.`,
+              )}
+            </p>
+          )}
         </div>
         <button
           ref={close}

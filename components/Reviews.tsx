@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { shop, categories } from "@/lib/shop";
+import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { NumberTicker } from "@/components/ui/NumberTicker";
 import { RevealText } from "@/components/ui/RevealText";
@@ -39,6 +39,7 @@ function Stars({ value }: { value: number }) {
 
 export function Reviews() {
   const { t } = useLang();
+  const { shop, categories } = useContent();
 
   // Prompts for what to look up in the reviews. Not claims about what reviewers say.
   const topics = [

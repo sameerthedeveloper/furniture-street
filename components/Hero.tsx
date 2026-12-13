@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { photos, shop } from "@/lib/shop";
+import { useContent } from "@/lib/content";
 import { OpenNow } from "@/components/OpenNow";
 import { useLang } from "@/lib/i18n";
 
@@ -15,6 +15,8 @@ const rise = (delay: number) => ({
 
 export function Hero() {
   const { t } = useLang();
+  const { shop, categories } = useContent();
+  const heroPhoto = categories[0]?.photo;
   const frame = useRef<HTMLDivElement>(null);
   // The photo opens out to full width as it reaches the top, the way a product shot settles in.
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "start 0.15"] });
@@ -65,14 +67,16 @@ export function Hero() {
           className="relative aspect-[4/3] overflow-hidden bg-mist sm:aspect-[16/9]"
         >
           <motion.div style={{ y: imgY }} className="absolute inset-[-6%_0]">
-            <Image
-              src={photos.bed.src}
-              alt={photos.bed.alt}
-              fill
-              priority
-              sizes="(min-width: 1280px) 78rem, 96vw"
-              className="object-cover"
-            />
+            {heroPhoto && (
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                priority
+                sizes="(min-width: 1280px) 78rem, 96vw"
+                className="object-cover"
+              />
+            )}
           </motion.div>
         </motion.div>
       </motion.div>

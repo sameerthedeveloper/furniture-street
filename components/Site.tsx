@@ -1,6 +1,6 @@
 "use client";
 
-import { shop, categories } from "@/lib/shop";
+import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
@@ -15,7 +15,9 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Site() {
   const { lang, t } = useLang();
+  const { shop, categories } = useContent();
   const ta = lang === "ta";
+  const credited = categories.filter((c) => c.photo.credit);
 
   return (
     <>
@@ -118,17 +120,21 @@ export function Site() {
               showroom photos are added.
             </p>
           )}
-          <p className="mt-2">
+          {credited.length > 0 && (<p className="mt-2">
             {t("Photos: ", "படங்கள்: ")}
-            {categories.map((c, i) => (
+            {credited.map((c, i) => (
               <span key={c.slug}>
-                <a href={c.photo.page} lang="en" className="underline underline-offset-2 hover:text-ink">
-                  {c.photo.credit}
-                </a>
-                {i < categories.length - 1 ? ", " : "."}
+                {c.photo.page ? (
+                  <a href={c.photo.page} lang="en" className="underline underline-offset-2 hover:text-ink">
+                    {c.photo.credit}
+                  </a>
+                ) : (
+                  c.photo.credit
+                )}
+                {i < credited.length - 1 ? ", " : "."}
               </span>
             ))}
-          </p>
+          </p>)}
           <div className="mt-5 flex flex-col gap-2 border-t border-line pt-5 sm:flex-row sm:justify-between">
             <p>
               {shop.name} · {t("Manali, Chennai", "மணலி, சென்னை")}

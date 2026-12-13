@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { shop } from "@/lib/shop";
+import { useContent } from "@/lib/content";
 import { useLang } from "@/lib/i18n";
 
 const links = [
@@ -17,6 +17,7 @@ const links = [
 // and a hairline inside it fills as you read down the page.
 export function SiteHeader() {
   const { t } = useLang();
+  const { shop } = useContent();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 32, mass: 0.3 });
   const [scrolled, setScrolled] = useState(false);

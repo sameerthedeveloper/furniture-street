@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { categories, shop, type Category } from "@/lib/shop";
+import { useContent } from "@/lib/content";
+import type { Category } from "@/lib/cms/types";
 import { ProductDialog } from "@/components/ProductDialog";
 import { OpenNow } from "@/components/OpenNow";
 import { RevealText } from "@/components/ui/RevealText";
@@ -28,6 +29,7 @@ function Tile({
   const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
   const dark = tone === "dark";
   const { lang, t } = useLang();
+  const { shop } = useContent();
   const name = lang === "ta" ? c.ta.name : c.name;
   const line = lang === "ta" ? c.ta.line : c.line;
 
@@ -81,10 +83,26 @@ function Tile({
   );
 }
 
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+
+// Tiles repeat in a run of five: wide, two halves, wide dark, half.
+const PATTERN: { wide: boolean; tone: Tone }[] = [
+  { wide: true, tone: "light" },
+  { wide: false, tone: "light" },
+  { wide: false, tone: "light" },
+  { wide: true, tone: "dark" },
+  { wide: false, tone: "light" },
+];
+
 export function Collection() {
   const [open, setOpen] = useState<Category | null>(null);
-  const [cots, sofas, sofaBeds, beros, dressing] = categories;
+  const { shop, categories } = useContent();
   const { t } = useLang();
+  const tiles = categories.map((c, i) => ({ c, ...PATTERN[i % PATTERN.length] }));
+  // Half-width tiles left over on the last row decide whether the closing tile fills a gap or a whole row.
+  const cells = tiles.reduce((n, x) => n + (x.wide ? 2 : 1), 0);
+  const ctaWide = cells % 2 === 0;
+  const count = COUNT_WORDS[categories.length] ?? String(categories.length);
 
   return (
     <section id="collection" aria-labelledby="collection-title" className="mx-auto max-w-[64rem] px-3 pt-28 sm:px-5 sm:pt-40">
@@ -95,24 +113,24 @@ export function Collection() {
         </h2>
         <p className="mx-auto mt-5 max-w-[46ch] text-[1.1875rem] leading-snug text-soft">
           {t(
-            "Five kinds of furniture on the showroom floor. Come in to see sizes, finishes and prices.",
+            `${count} kinds of furniture on the showroom floor. Come in to see sizes, finishes and prices.`,
             "ஷோரூமில் ஐந்து வகை ஃபர்னிச்சர்கள். அளவுகள், ஃபினிஷ், விலைகளை நேரில் வந்து பாருங்கள்.",
           )}
         </p>
       </div>
 
       <ul className="mt-16 grid gap-3 md:grid-cols-2 md:gap-4">
-        <Tile c={cots} wide onOpen={setOpen} />
-        <Tile c={sofas} onOpen={setOpen} />
-        <Tile c={sofaBeds} onOpen={setOpen} />
-        <Tile c={beros} tone="dark" wide onOpen={setOpen} />
-        <Tile c={dressing} onOpen={setOpen} />
+        {tiles.map(({ c, wide, tone }) => (
+          <Tile key={c.slug} c={c} wide={wide} tone={tone} onOpen={setOpen} />
+        ))}
         <motion.li
           initial={{ opacity: 0, y: 48 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center justify-center gap-6 rounded-[28px] bg-night px-8 py-16 text-center text-paper"
+          className={`flex flex-col items-center justify-center gap-6 rounded-[28px] bg-night px-8 py-16 text-center text-paper ${
+            ctaWide ? "md:col-span-2" : ""
+          }`}
         >
           <h3 className="headline text-[clamp(2rem,4vw,2.75rem)]">{t("See it in person.", "நேரில் வந்து பாருங்கள்.")}</h3>
           <p className="max-w-[28ch] text-[1.1875rem] leading-snug text-mute">
