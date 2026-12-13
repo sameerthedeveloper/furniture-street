@@ -1,8 +1,8 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { getProvider } from "@/lib/cms";
+import { notFound, redirect } from "next/navigation";
+import { cmsEnabled, getProvider } from "@/lib/cms";
 import type { AdminRow } from "@/lib/cms/types";
 
 const COOKIE = "fs_admin";
@@ -66,6 +66,7 @@ export async function currentAdmin(): Promise<AdminRow | null> {
 
 /** For pages and server actions: sends anyone not signed in to the login page. */
 export async function requireAdmin(): Promise<AdminRow> {
+  if (!cmsEnabled()) notFound();
   const a = await currentAdmin();
   if (!a) redirect("/admin/login");
   return a;

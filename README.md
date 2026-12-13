@@ -16,29 +16,51 @@ npm run dev
 ## CMS
 
 - Admin panel at `/admin`: furniture (photos, order, hide/show), questions, shop details
-  (phone, address, hours, Google rating), admins, and backup / move to AWS.
-- Storage sits behind `lib/cms` (`supabase` or `postgres` provider), picked by env vars.
-  With none set, the site shows the starter content in `lib/shop.ts`.
+  (phone, address, hours, Google rating), admins, and backup / move between Supabase and AWS.
+- Storage sits behind `lib/cms`: a `supabase` provider (Supabase database + Storage) or a
+  `postgres` provider (Amazon RDS / Aurora + S3). Same tables, same panel.
+- **Off by default.** Until `CMS_ENABLED=true`, the site shows the starter content in `lib/shop.ts`
+  and every `/admin` address is a 404, whatever else is set. Turn it on only after setup below.
 - If the database can't be reached, the site falls back to the starter content instead of failing.
 - Saves refresh the home page straight away; it also refreshes itself every 5 minutes.
 
-### Set up on Supabase
+Scripts (read `.env.local`):
 
-1. Apply the migrations in `supabase/migrations/` in order (schema, photo bucket, starter content).
-2. In Vercel set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret key) and
-   `ADMIN_SESSION_SECRET` (32+ random characters, e.g. `openssl rand -base64 48`). Redeploy.
-3. Create the first admin: `npm run admin:create -- you@example.com`, then run the printed SQL
-   in the Supabase SQL editor. Further admins can be added from the panel.
+| Command | Does |
+| --- | --- |
+| `npm run db:setup` | Creates the tables and starter content (safe to run again; `-- --dry-run` to preview) |
+| `npm run admin:create -- you@example.com --apply` | Adds or resets an admin (without `--apply` it prints SQL instead) |
+| `npm run cms:check` | Checks the settings, database and photo storage; prints no secret values |
 
-Security: the secret key only lives on the server. Tables have row level security: the public can
-read published content, nobody can read `admins` through the API, and all writes go through
-signed-in server actions. Logins lock for 15 minutes after 5 wrong passwords. Uploaded files are
-checked by their bytes (JPEG, PNG, WebP, AVIF, 4 MB max).
+### Connect Supabase
 
-### Move to AWS
+1. Create a project. In `.env.local` put `SETUP_DATABASE_URL` (Project > Connect > connection
+   string), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret key), `ADMIN_SESSION_SECRET`
+   (`openssl rand -base64 48`) and `CMS_ENABLED=true`.
+   (Or apply `supabase/migrations/` with `supabase db push` / the SQL editor instead of step 2.)
+2. `npm run db:setup`, then `npm run admin:create -- you@example.com --apply`, then `npm run cms:check`.
+3. In Vercel add `CMS_ENABLED=true`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+   `ADMIN_SESSION_SECRET`. Redeploy, sign in at `/admin/login`.
 
-See [docs/AWS-MIGRATION.md](docs/AWS-MIGRATION.md). In short: download the JSON backup in the
-panel, create the tables on RDS, switch the env vars, import the backup with photo copying on.
+### Connect AWS
+
+1. Create an RDS Postgres database and an S3 bucket (see [docs/AWS-MIGRATION.md](docs/AWS-MIGRATION.md)
+   for the IAM policy and CloudFront). In `.env.local` put `DATABASE_URL`, `DATABASE_CA_CERT`, the
+   `S3_*` settings, `MEDIA_BASE_URL`, `ADMIN_SESSION_SECRET`, `CMS_PROVIDER=postgres`, `CMS_ENABLED=true`.
+2. `npm run db:setup` (skips the Supabase photo bucket), `npm run admin:create -- you@example.com --apply`,
+   `npm run cms:check`.
+3. Add the same settings in Vercel (not `SETUP_DATABASE_URL`). Redeploy.
+
+Moving from one to the other later: download the JSON backup in the panel, run steps 1 and 2 on
+the new backend, switch the Vercel settings, import the backup with photo copying on.
+
+Turning it off again: remove `CMS_ENABLED` (or set it to false) in Vercel and redeploy. Nothing
+in the database is touched.
+
+Security: the secret key only lives on the server. On Supabase the tables have row level
+security: the public can read published content, nobody can read `admins` through the API, and
+all writes go through signed-in server actions. Logins lock for 15 minutes after 5 wrong
+passwords. Uploaded files are checked by their bytes (JPEG, PNG, WebP, AVIF, 4 MB max).
 
 ## Before launch
 

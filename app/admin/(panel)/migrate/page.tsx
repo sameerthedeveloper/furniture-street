@@ -45,7 +45,7 @@ export default function Migrate() {
 
         <Card title="Import a backup">
           <p className="text-[0.9375rem] text-soft">
-            Loads a JSON backup into the {onAws ? "AWS" : "current"} database. Pieces and questions with the same id are updated, others are added.
+            Loads a JSON backup into the {onAws ? "AWS" : "current"} database. It replaces the furniture, questions, common asks and shop details here with the backup's. Admin accounts stay as they are.
           </p>
           <ActionForm action={importData} submit="Import" className="mt-4">
             <div className="space-y-4">
@@ -66,15 +66,17 @@ export default function Migrate() {
         <ol className="list-decimal space-y-2 pl-5 text-[0.9375rem] leading-snug">
           <li>On this panel (still on Supabase), download the JSON backup.</li>
           <li>
-            In AWS (Mumbai region), create an RDS Postgres database and an S3 bucket, ideally behind CloudFront. Run the schema file{" "}
-            <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">supabase/migrations/20261213000000_cms_schema.sql</code> on RDS.
+            In AWS (Mumbai region), create an RDS Postgres database and an S3 bucket, ideally behind CloudFront. With RDS in{" "}
+            <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">.env.local</code>, run{" "}
+            <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">npm run db:setup</code>.
           </li>
           <li>
             In Vercel, set <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">CMS_PROVIDER=postgres</code> and the settings below,
             then redeploy.
           </li>
           <li>
-            Add yourself as an admin on RDS with <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">npm run admin:create</code>, sign in,
+            Add yourself as an admin on RDS with{" "}
+            <code className="rounded bg-mist px-1.5 py-0.5 text-[0.8125rem]">npm run admin:create -- you@example.com --apply</code>, sign in,
             and import the backup here with ‘Copy uploaded photos’ ticked.
           </li>
           <li>Check the site, then pause the Supabase project.</li>

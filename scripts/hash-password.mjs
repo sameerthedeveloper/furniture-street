@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Prints the SQL that adds an admin, for the first sign-in.
-// Usage: npm run admin:create -- you@example.com
-// It asks for the password without echoing it. Run the printed SQL in the
-// Supabase SQL editor (or psql against RDS). The password itself is never printed.
+// Adds (or resets) an admin for the CMS sign-in.
+//   npm run admin:create -- you@example.com           prints SQL to paste in the Supabase SQL editor or psql
+//   npm run admin:create -- you@example.com --apply   writes it straight to the database in .env.local
+//                                                     (SETUP_DATABASE_URL or DATABASE_URL)
+// It asks for the password without echoing it. The password itself is never printed or stored, only its hash.
 import { randomBytes, scryptSync } from "node:crypto";
 import { createInterface } from "node:readline";
 
-const email = (process.argv[2] || "").trim().toLowerCase();
+const apply = process.argv.includes("--apply");
+const email = (process.argv.slice(2).find((a) => !a.startsWith("--")) || "").trim().toLowerCase();
 if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-  console.error("Usage: npm run admin:create -- you@example.com");
+  console.error("Usage: npm run admin:create -- you@example.com [--apply]");
   process.exit(1);
 }
 
@@ -41,8 +43,24 @@ if (pw !== again) {
 const salt = randomBytes(16);
 const hash = scryptSync(pw, salt, 64, { N: 16384, r: 8, p: 1 });
 const stored = ["scrypt", 16384, 8, 1, salt.toString("base64"), hash.toString("base64")].join("$");
-const safeEmail = email.replaceAll("'", "''");
-console.log(
-  "\ninsert into admins (email, password_hash) values ('" + safeEmail + "', '" + stored + "')\n" +
-    "on conflict (email) do update set password_hash = excluded.password_hash, failed_attempts = 0, locked_until = null;\n",
-);
+const upsert =
+  "insert into admins (email, password_hash) values ($1, $2) " +
+  "on conflict (email) do update set password_hash = excluded.password_hash, failed_attempts = 0, locked_until = null";
+
+if (apply) {
+  const { connect } = await import("./lib/db.mjs");
+  const db = await connect();
+  try {
+    await db.query(upsert, [email, stored]);
+    console.log(`Admin ${email} is ready. Sign in at /admin/login.`);
+  } catch (e) {
+    console.error(`Couldn't save the admin: ${e.message}`);
+    if (/relation "admins" does not exist/.test(e.message)) console.error("Run npm run db:setup first.");
+    process.exitCode = 1;
+  } finally {
+    await db.end();
+  }
+} else {
+  const lit = (v) => "'" + v.replaceAll("'", "''") + "'";
+  console.log("\n" + upsert.replace("$1", () => lit(email)).replace("$2", () => lit(stored)) + ";\n");
+}

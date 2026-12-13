@@ -128,6 +128,16 @@ export async function importBundle(p: CmsProvider, b: Bundle, opts: { copyImages
   const failedCopies: string[] = [];
   let copied = 0;
   if (b.shop_settings) await p.upsert("shop_settings", { ...b.shop_settings, id: 1 });
+  // The backup replaces the lists: rows that aren't in it go first. This also clears the starter rows
+  // that db:setup adds to a new database, whose ids differ but slugs match.
+  if (b.products.length) {
+    const keep = new Set(b.products.map((r) => r.id));
+    for (const old of (await p.list("products")) as ProductRow[]) if (!keep.has(old.id)) await p.remove("products", old.id);
+  }
+  if (b.faqs.length) {
+    const keep = new Set(b.faqs.map((r) => r.id));
+    for (const old of (await p.list("faqs")) as FaqRow[]) if (!keep.has(old.id)) await p.remove("faqs", old.id);
+  }
   for (const row of b.products) {
     let image = row.image_url;
     if (opts.copyImages) {

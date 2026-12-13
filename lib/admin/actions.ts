@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getProvider } from "@/lib/cms";
+import { cmsEnabled, getProvider } from "@/lib/cms";
 import type { AdminRow, AskRow, FaqRow, ProductRow, SettingsRow } from "@/lib/cms/types";
 import { hashPassword, PASSWORD_MIN, verifyPassword } from "./password";
 import { endSession, requireAdmin, sessionConfigured, startSession } from "./session";
@@ -15,6 +15,7 @@ export type FormState = { ok?: string; error?: string } | null;
 const now = () => new Date().toISOString();
 
 async function guard<T>(fn: () => Promise<T>): Promise<T | FormState> {
+  if (!cmsEnabled()) return { error: "The CMS is switched off." };
   try {
     return await fn();
   } catch (e) {
@@ -36,6 +37,7 @@ const MAX_TRIES = 5;
 const LOCK_MIN = 15;
 
 export async function login(_: FormState, fd: FormData): Promise<FormState> {
+  if (!cmsEnabled()) return { error: "The CMS is switched off." };
   const p = getProvider();
   if (p.readOnly) return { error: "No database is connected yet, so there are no admins to sign in." };
   if (!sessionConfigured()) return { error: "ADMIN_SESSION_SECRET isn't set on the server." };

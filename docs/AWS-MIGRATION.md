@@ -42,26 +42,26 @@ the free tier ends.
 
 1. **Back up from Supabase.** Sign in at `/admin`, open *Backup & AWS*, click *Download JSON*.
    (Also download the SQL version if you'd rather load it with psql.)
-2. **Create the tables on RDS:**
+2. **Create the tables on RDS.** Put `DATABASE_URL` and `DATABASE_CA_CERT` in `.env.local`, then:
 
    ```bash
-   psql "$DATABASE_URL" -f supabase/migrations/20261213000000_cms_schema.sql
+   npm run db:setup
    ```
 
-   Skip `..._media_bucket.sql`: it only applies to Supabase.
+   It applies the migrations in order, skips the Supabase-only photo bucket, and is safe to run again.
 3. **Add yourself as an admin on RDS:**
 
    ```bash
-   npm run admin:create -- you@example.com
+   npm run admin:create -- you@example.com --apply
    ```
 
-   It asks for a password and prints one SQL line; run that line against RDS.
+   It asks for a password and saves only its hash. `npm run cms:check` then checks RDS and S3.
 4. **Point Vercel at AWS.** In Vercel > Settings > Environment Variables set:
    `CMS_PROVIDER=postgres`, `DATABASE_URL`, `DATABASE_CA_CERT`, `S3_BUCKET`, `S3_REGION`,
    `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `MEDIA_BASE_URL` (the CloudFront address).
-   Keep `ADMIN_SESSION_SECRET`. Redeploy.
+   Keep `ADMIN_SESSION_SECRET` and `CMS_ENABLED=true`. Redeploy.
 5. **Import.** Sign in at `/admin` (now on AWS), open *Backup & AWS*, choose the JSON file, keep
-   *Copy uploaded photos into this storage* ticked, and press *Import*. Photos uploaded to
+   *Copy uploaded photos into this storage* ticked, and press *Import*. The import replaces the starter rows that setup added. Photos uploaded to
    Supabase are copied into S3 and their links rewritten. Stock photo links are left as they are.
 6. **Check the site**, then pause the Supabase project. Keep it until you're sure.
 

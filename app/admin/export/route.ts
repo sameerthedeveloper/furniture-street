@@ -1,11 +1,12 @@
 import { currentAdmin } from "@/lib/admin/session";
 import { buildBundle, bundleToSql } from "@/lib/admin/transfer";
-import { getProvider } from "@/lib/cms";
+import { cmsEnabled, getProvider } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
 // Signed-in admins only: downloads every piece of site content (not admin accounts).
 export async function GET(req: Request) {
+  if (!cmsEnabled()) return new Response("Not found.", { status: 404 });
   if (!(await currentAdmin())) return new Response("Sign in first.", { status: 401 });
   const bundle = await buildBundle(getProvider());
   const stamp = bundle.exported_at.slice(0, 10);

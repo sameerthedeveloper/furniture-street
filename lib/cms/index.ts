@@ -10,13 +10,23 @@ import { staticContent } from "@/lib/shop";
 let provider: CmsProvider | null = null;
 
 /**
- * Picks the storage backend from env vars.
+ * Master switch. The CMS stays unwired unless CMS_ENABLED=true: the site shows the starter
+ * content in lib/shop.ts and every /admin address answers 404, even if database settings exist.
+ */
+export function cmsEnabled() {
+  const v = (process.env.CMS_ENABLED ?? "").trim().toLowerCase();
+  return v === "true" || v === "1" || v === "yes";
+}
+
+/**
+ * Picks the storage backend from env vars (only when CMS_ENABLED=true).
  *  CMS_PROVIDER=supabase  -> SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY
  *  CMS_PROVIDER=postgres  -> DATABASE_URL (Amazon RDS, Aurora, or any Postgres) + S3 for images
  * Without CMS_PROVIDER it uses whichever set of vars is present, else the built-in starter content.
  */
 export function getProvider(): CmsProvider {
   if (provider) return provider;
+  if (!cmsEnabled()) return (provider = staticProvider);
   const want = process.env.CMS_PROVIDER;
   const sbUrl = process.env.SUPABASE_URL;
   const sbKey = process.env.SUPABASE_SERVICE_ROLE_KEY;

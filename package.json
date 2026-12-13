@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "admin:create": "node scripts/hash-password.mjs"
+    "db:setup": "node --env-file-if-exists=.env.local scripts/db-setup.mjs",
+    "admin:create": "node --env-file-if-exists=.env.local scripts/hash-password.mjs",
+    "cms:check": "node --env-file-if-exists=.env.local scripts/cms-check.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",
